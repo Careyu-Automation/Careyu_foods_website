@@ -1,0 +1,320 @@
+.taste {
+  position: relative;
+  width: 100%;
+  overflow: hidden;
+  background: linear-gradient(180deg, #fff9ee 0%, #f6f1e4 12%, #f4efe2 86%, #fff9ee 100%);
+  color: #163f2c;
+}
+
+.relish section.taste {
+  padding: clamp(78px, 10vh, 128px) clamp(16px, 3vw, 48px) clamp(68px, 8vh, 112px);
+}
+
+.taste-wash {
+  position: absolute;
+  border-radius: 50%;
+  pointer-events: none;
+  animation: taste-wash 18s ease-in-out infinite alternate;
+}
+
+.taste-wash-green {
+  display: none;
+}
+
+.taste-wash-gold {
+  display: none;
+}
+
+.taste-ambient {
+  position: absolute;
+  width: 54px;
+  opacity: 0.45;
+  pointer-events: none;
+  animation: taste-float 11s ease-in-out infinite;
+}
+
+.taste-ambient img {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+.taste-ambient-a {
+  top: 14%;
+  left: 18%;
+  --fx: 16px;
+  --fy: -12px;
+  --rot: -12deg;
+}
+
+.taste-ambient-b {
+  right: 16%;
+  bottom: 12%;
+  width: 46px;
+  --fx: -14px;
+  --fy: 10px;
+  --rot: 10deg;
+  --delay: -4s;
+  animation-delay: -4s;
+}
+
+.taste-stage {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  grid-template-columns: minmax(180px, 0.9fr) minmax(260px, 1.2fr) minmax(180px, 0.9fr);
+  align-items: center;
+  gap: clamp(4px, 1vw, 18px);
+  max-width: 1220px;
+  margin: 0 auto;
+}
+
+.taste-side {
+  position: relative;
+  min-height: 240px;
+}
+
+.taste-shift {
+  position: relative;
+  translate: calc(var(--mx, 0) * var(--sx, 0px)) calc(var(--my, 0) * var(--sy, 0px));
+  transition: translate 0.55s ease-out;
+}
+
+.taste-shift-cob {
+  --sx: -22px;
+  --sy: -14px;
+}
+
+.taste-shift-bowl {
+  --sx: 20px;
+  --sy: -12px;
+}
+
+.taste-photo-wrap {
+  position: relative;
+  z-index: 1;
+}
+
+.taste-photo {
+  position: relative;
+  z-index: 1;
+  display: block;
+  width: min(100%, 430px);
+  height: auto;
+  margin: 0 auto;
+}
+
+.taste-floater {
+  position: absolute;
+  z-index: 0;
+  width: var(--size, 60px);
+  pointer-events: none;
+  animation: taste-float var(--dur, 8s) ease-in-out infinite;
+  animation-delay: var(--delay, 0s);
+}
+
+.taste-floater.is-front {
+  z-index: 3;
+}
+
+.taste-floater img {
+  display: block;
+  width: 100%;
+  height: auto;
+  rotate: var(--rot, 0deg);
+}
+
+.taste-copy {
+  position: relative;
+  z-index: 2;
+  min-width: 0;
+  container-type: inline-size;
+  text-align: center;
+}
+
+.relish .taste h2 {
+  margin: 0;
+  font-size: unset;
+  font-weight: 800;
+  line-height: 0.92;
+  letter-spacing: 0;
+}
+
+.taste-dried,
+.taste-bites,
+.taste-happy {
+  display: block;
+}
+
+.taste-dried {
+  font-weight: 600;
+  font-style: italic;
+  font-size: clamp(2rem, 13cqi, 4.15rem);
+  line-height: 0.95;
+  letter-spacing: -0.02em;
+  color: #1e5639;
+}
+
+.taste-bites {
+  margin-top: 0.04em;
+  font-family: var(--font-primary);
+  font-weight: 800;
+  font-size: clamp(2.7rem, 16.5cqi, 6.15rem);
+  line-height: 0.88;
+  letter-spacing: -0.048em;
+  color: #143c2a;
+}
+
+.taste-happy {
+  position: relative;
+  min-width: 0;
+  max-width: 100%;
+  margin-top: 0.16em;
+  font-size: clamp(2.55rem, 15.2cqi, 5.7rem);
+  line-height: 1.15;
+  letter-spacing: 0.01em;
+  color: #174d35;
+  text-align: center;
+}
+
+.taste-brush-slot {
+  position: absolute;
+  z-index: 0;
+  left: -2%;
+  right: -2%;
+  top: auto;
+  bottom: -0.16em;
+  height: 0.3em;
+  transform: none;
+  pointer-events: none;
+}
+
+.taste-brush {
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+.taste-happy-slot {
+  position: relative;
+  z-index: 1;
+  display: inline-grid;
+  place-items: center;
+  width: max-content;
+  max-width: 100%;
+  margin-inline: auto;
+  min-height: 1.2em;
+  padding: 0 0.08em 0.46em;
+  transform: rotate(-1.5deg);
+}
+
+.taste-happy-word {
+  position: relative;
+  z-index: 2;
+  display: inline-block;
+  width: max-content;
+  max-width: none;
+  padding: 0;
+  color: #174d35;
+  text-shadow: none;
+  white-space: nowrap;
+  line-height: 1.15;
+  letter-spacing: 0.01em;
+}
+
+@keyframes taste-float {
+  0%,
+  100% {
+    translate: 0 0;
+  }
+  50% {
+    translate: var(--fx, 8px) var(--fy, -12px);
+  }
+}
+
+@keyframes taste-wash {
+  from {
+    translate: 0 0;
+  }
+  to {
+    translate: 28px -18px;
+  }
+}
+
+.taste.is-still .taste-floater,
+.taste.is-still .taste-ambient,
+.taste.is-still .taste-wash,
+.taste.is-still .taste-shift {
+  animation: none;
+  transition: none;
+}
+
+@media (max-width: 980px) {
+  .taste-stage {
+    grid-template-columns: 1fr 1fr;
+    grid-template-areas:
+      "copy copy"
+      "cob bowl";
+    gap: 8px 18px;
+  }
+
+  .taste-copy {
+    grid-area: copy;
+    width: min(100%, 640px);
+    margin: 0 auto 8px;
+  }
+
+  .taste-side.is-cob {
+    grid-area: cob;
+  }
+
+  .taste-side.is-bowl {
+    grid-area: bowl;
+  }
+
+  .taste-photo {
+    width: min(100%, 300px);
+  }
+
+  .taste-floater.is-far,
+  .taste-ambient {
+    display: none;
+  }
+}
+
+@media (max-width: 560px) {
+  .relish section.taste {
+    padding: 64px 16px 56px;
+  }
+
+  .taste-dried {
+    font-size: clamp(1.85rem, 9vw, 2.6rem);
+  }
+
+  .taste-bites {
+    font-size: clamp(2.45rem, 12.4vw, 3.4rem);
+  }
+
+  .taste-happy {
+    font-size: clamp(2.35rem, 11.6vw, 3.2rem);
+  }
+
+  .taste-happy-word {
+    white-space: normal;
+  }
+
+  .taste-floater {
+    --size: 42px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .taste-floater,
+  .taste-ambient,
+  .taste-wash,
+  .taste-shift {
+    animation: none;
+    transition: none;
+  }
+}

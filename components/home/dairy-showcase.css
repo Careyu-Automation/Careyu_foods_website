@@ -1,0 +1,319 @@
+.dairy {
+  --ink: #071833;
+  --royal: #1557c0;
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+  color: var(--ink);
+  background:
+    radial-gradient(ellipse 46% 58% at 78% 42%, rgba(255, 255, 255, 0.78), transparent 64%),
+    radial-gradient(ellipse 26% 36% at 6% 88%, rgba(21, 87, 192, 0.28), transparent 70%),
+    radial-gradient(ellipse 24% 28% at 92% 96%, rgba(126, 182, 232, 0.5), transparent 72%),
+    linear-gradient(165deg, #f5f9ff 0%, #d5e6fb 46%, #eef5fd 100%);
+}
+
+.relish section.dairy {
+  padding: 28px clamp(16px, 2.4vw, 32px) 32px;
+}
+
+.dairy-glow,
+.dairy-orb {
+  position: absolute;
+  border-radius: 50%;
+  pointer-events: none;
+}
+
+.dairy-glow {
+  width: min(46vw, 560px);
+  height: min(46vw, 560px);
+  right: 6%;
+  top: 8%;
+  background: radial-gradient(circle, rgba(255, 255, 255, 0.9), rgba(126, 182, 232, 0.18) 58%, transparent 74%);
+  filter: blur(6px);
+}
+
+.dairy-orb-a {
+  width: 180px;
+  height: 180px;
+  left: -40px;
+  bottom: -50px;
+  background: radial-gradient(circle, rgba(255, 255, 255, 0.85), rgba(21, 87, 192, 0.08) 70%, transparent 72%);
+}
+
+.dairy-orb-b {
+  width: 90px;
+  height: 90px;
+  right: 18%;
+  top: 18px;
+  background: rgba(255, 255, 255, 0.55);
+  filter: blur(1px);
+}
+
+.dairy-frame {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  grid-template-columns: minmax(280px, 0.86fr) minmax(420px, 1.14fr);
+  gap: clamp(8px, 1.6vw, 28px);
+  align-items: center;
+  max-width: 1180px;
+  margin: 0 auto;
+}
+
+.relish .dairy h2 {
+  margin: 0;
+  font-size: clamp(40px, 4.4vw, 62px);
+  font-weight: 800;
+  line-height: 0.9;
+  letter-spacing: -0.05em;
+  color: var(--ink);
+}
+
+.dairy-line { display: block; overflow: hidden; padding-bottom: 0.04em; }
+.dairy-line > span { display: block; }
+
+.dairy h2 .is-mark {
+  background-image: linear-gradient(100deg, #071833 8%, #1557c0 62%, #7eb6e8 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.dairy-lead {
+  max-width: 34ch;
+  margin: 12px 0 0;
+  font-size: 15px;
+  line-height: 1.45;
+  color: rgba(7, 24, 51, 0.72);
+}
+
+.dairy-index {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 16px;
+}
+
+.dairy-index button,
+.dairy-controls button {
+  border: 0;
+  background: transparent;
+  font-family: inherit;
+  color: rgba(7, 24, 51, 0.62);
+  transition: color 0.3s ease, background 0.3s ease, box-shadow 0.3s ease;
+}
+
+.dairy-index button {
+  border-radius: 999px;
+  padding: 7px 11px;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.dairy-index button.is-on,
+.dairy-index button[aria-pressed="true"] {
+  background: #0c2f6b;
+  color: #fff;
+}
+
+.dairy-index button:focus-visible,
+.dairy-controls button:focus-visible {
+  outline: 2px solid #1557c0;
+  outline-offset: 3px;
+}
+
+.dairy-switch {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 12px;
+  min-height: 3.6em;
+  margin-top: 12px;
+}
+
+.dairy-now { margin: 0; display: grid; gap: 2px; }
+.dairy-now strong { font-size: 16px; font-weight: 800; letter-spacing: -0.03em; color: var(--ink); }
+.dairy-now strong span { display: inline-block; margin-right: 0.28em; }
+.dairy-now > span { display: block; font-size: 13px; line-height: 1.35; color: rgba(7, 24, 51, 0.68); }
+
+.dairy-controls { display: flex; gap: 8px; flex: 0 0 auto; }
+.dairy-controls button {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.72);
+  color: var(--ink);
+  font-size: 16px;
+  box-shadow: 0 8px 18px -14px rgba(7, 24, 51, 0.7);
+}
+.dairy-controls button:hover { background: #fff; }
+
+.dairy-stage {
+  position: relative;
+  height: 548px;
+  min-height: 0;
+}
+
+.dairy-brand {
+  position: absolute;
+  z-index: 4;
+  top: 4px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  margin: 0;
+  pointer-events: none;
+  text-align: center;
+}
+
+.relish .dairy-brand-name {
+  margin: 0;
+  color: #071833;
+  font-size: clamp(28px, 2.5vw, 36px);
+  font-weight: 800;
+  line-height: 0.95;
+  letter-spacing: -0.055em;
+  white-space: nowrap;
+  text-shadow: 0 1px 0 rgba(255, 255, 255, 0.85);
+}
+
+.relish .dairy-brand-name span { color: #1557c0; }
+
+.relish .dairy-brand-sub {
+  margin: 0;
+  color: #0c2f6b;
+  font-size: 12px;
+  font-weight: 800;
+  line-height: 1;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+}
+
+.dairy-light {
+  position: absolute;
+  left: 12%;
+  top: 10%;
+  width: 76%;
+  height: 72%;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(255, 255, 255, 0.92), rgba(126, 182, 232, 0.16) 62%, transparent 76%);
+  pointer-events: none;
+}
+
+.dairy-scene { position: absolute; inset: 0; }
+
+.dairy-piece {
+  position: absolute;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  margin: 0;
+  translate: calc(var(--dx) * var(--mx, 0) * 12px) calc(var(--dy) * var(--my, 0) * 10px);
+  transition: translate 0.6s ease-out;
+}
+
+.dairy-lift { display: block; max-width: 100%; max-height: 100%; animation: dairy-float 8.5s ease-in-out infinite; }
+.dairy-piece:nth-child(2) .dairy-lift { animation-delay: -2.6s; }
+
+.dairy-lift img {
+  display: block;
+  width: auto;
+  height: auto;
+  max-width: min(100%, var(--nat, 100%));
+  max-height: 100%;
+  object-fit: contain;
+  object-position: center bottom;
+  filter: drop-shadow(0 18px 14px rgba(7, 24, 51, 0.28));
+  transition: transform 0.45s ease, filter 0.45s ease;
+}
+
+.dairy-piece:hover .dairy-lift img {
+  transform: scale(1.035);
+  filter: drop-shadow(0 26px 20px rgba(7, 24, 51, 0.38));
+}
+
+@keyframes dairy-float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-7px); }
+}
+
+.is-paneer .dairy-piece:nth-child(1) { width: 46%; left: 2%; top: 2%; bottom: 4%; z-index: 2; }
+.is-paneer .dairy-piece:nth-child(2) { width: 40%; right: 0; top: 16%; bottom: 2%; z-index: 3; }
+
+.is-butter .dairy-piece:nth-child(1) { width: 72%; left: 0; top: 4%; bottom: 28%; z-index: 1; align-items: center; }
+.is-butter .dairy-piece:nth-child(2) { width: 58%; right: 0; top: 34%; bottom: 2%; z-index: 2; }
+
+.is-cheese .dairy-piece:nth-child(1) { width: 44%; left: 2%; top: 2%; bottom: 4%; z-index: 1; }
+.is-cheese .dairy-piece:nth-child(2) { width: 56%; right: 0; top: 22%; bottom: 4%; z-index: 2; }
+
+.is-milk .dairy-piece,
+.is-curd .dairy-piece { inset: 4% 2% 2%; width: auto; align-items: center; }
+.is-frozen .dairy-piece,
+.is-ready .dairy-piece {
+  width: min(78%, 420px);
+  height: 86%;
+  left: 50%;
+  top: 7%;
+  margin-left: calc(min(78%, 420px) / -2);
+  align-items: center;
+}
+
+.dairy.is-still .dairy-lift,
+.dairy.is-still .dairy-piece,
+.dairy.is-still .dairy-lift img {
+  animation: none;
+  transition: none;
+}
+
+@media (max-width: 980px) {
+  .dairy-frame { grid-template-columns: minmax(300px, 0.9fr) minmax(320px, 1.1fr); }
+  .dairy-stage { height: 460px; }
+  .relish .dairy h2 { font-size: clamp(36px, 4vw, 48px); }
+  .dairy-brand { top: 2px; flex-direction: row; align-items: center; gap: 8px; }
+  .relish .dairy-brand-name { font-size: 26px; line-height: 1; }
+  .relish .dairy-brand-sub { font-size: 11px; line-height: 1; }
+}
+
+@media (max-width: 860px) {
+  .dairy-frame { grid-template-columns: minmax(0, 1fr); }
+  .dairy-copy { max-width: 680px; }
+  .dairy-stage { height: 400px; }
+  .dairy-brand { top: 2px; flex-direction: row; align-items: center; gap: 8px; }
+  .relish .dairy-brand-name { font-size: 22px; line-height: 1; }
+  .relish .dairy-brand-sub { font-size: 11px; line-height: 1; }
+}
+
+@media (max-width: 720px) {
+  .relish section.dairy { padding: 22px 16px 26px; }
+  .relish .dairy h2 { font-size: clamp(36px, 11vw, 52px); }
+  .dairy-stage { height: 320px; }
+  .dairy-brand { top: 0; }
+  .relish .dairy-brand-name { font-size: 18px; }
+  .relish .dairy-brand-sub { font-size: 10px; letter-spacing: 0.14em; }
+  .dairy-index {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    margin-right: -8px;
+    padding-bottom: 4px;
+    scrollbar-width: none;
+  }
+  .dairy-index::-webkit-scrollbar { display: none; }
+  .dairy-index button { flex: 0 0 auto; min-height: 44px; }
+  .is-frozen .dairy-piece,
+  .is-ready .dairy-piece { width: min(86%, 360px); margin-left: calc(min(86%, 360px) / -2); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .dairy,
+  .dairy-lift,
+  .dairy-piece,
+  .dairy-lift img {
+    animation: none;
+    transition: none;
+  }
+}

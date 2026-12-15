@@ -1,0 +1,350 @@
+.contact-page,
+.relish .contact-page {
+  --ink: #151210;
+  --cream: #fff9ee;
+  --peach: #ffe7d4;
+  --red: #a8141e;
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  color: var(--ink);
+  background:
+    radial-gradient(ellipse 42% 36% at 8% 0%, rgba(249, 194, 30, 0.22), transparent 70%),
+    radial-gradient(ellipse 36% 42% at 100% 100%, rgba(255, 176, 140, 0.28), transparent 72%),
+    linear-gradient(180deg, #fff9ee 0%, #fff4e8 52%, #ffe8d6 100%);
+}
+
+.contact-page::before,
+.contact-page::after {
+  content: "";
+  position: absolute;
+  z-index: 0;
+  border-radius: 50%;
+  pointer-events: none;
+}
+
+.contact-page::before {
+  width: 340px;
+  height: 340px;
+  top: -140px;
+  left: -90px;
+  background: radial-gradient(circle, rgba(255, 214, 150, 0.55), transparent 68%);
+}
+
+.contact-page::after {
+  width: 280px;
+  height: 280px;
+  right: -70px;
+  bottom: -120px;
+  background: radial-gradient(circle, rgba(255, 186, 160, 0.4), transparent 70%);
+}
+
+.relish .contact-page section.contact-intro,
+.contact-intro {
+  position: relative;
+  z-index: 1;
+  padding: 56px 0 64px;
+}
+
+.contact-wrap {
+  width: min(1080px, calc(100% - 48px));
+  margin: 0 auto;
+}
+
+.contact-kicker,
+.relish .contact-page .contact-kicker {
+  margin: 0 0 10px;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--red);
+}
+
+.contact-page h1,
+.relish .contact-page h1 {
+  margin: 0;
+  max-width: 12ch;
+  font-size: clamp(36px, 3.6vw, 52px);
+  font-weight: 800;
+  letter-spacing: -0.04em;
+  line-height: 0.98;
+  color: #151210;
+}
+
+.contact-page h1 span,
+.relish .contact-page h1 span {
+  color: var(--red);
+}
+
+.contact-lead,
+.relish .contact-page .contact-lead {
+  max-width: 38ch;
+  margin: 14px 0 0;
+  font-size: 16px;
+  font-weight: 400;
+  line-height: 1.6;
+  color: #3d342c;
+}
+
+.touch-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 28px 32px;
+  align-items: start;
+}
+
+.touch-card,
+.touch-form,
+.relish .contact-page .touch-form {
+  background: rgba(255, 253, 248, 0.9);
+  border: 1px solid rgba(168, 20, 30, 0.1);
+  border-radius: 24px;
+  box-shadow: 0 18px 36px -28px rgba(72, 38, 6, 0.4);
+}
+
+.touch-card {
+  margin-top: 22px;
+  padding: 22px 22px 8px;
+}
+
+.touch-card h2,
+.touch-form h2,
+.relish .contact-page .touch-card h2,
+.relish .contact-page .touch-form h2 {
+  margin: 0;
+  font-size: 20px;
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  line-height: 1.25;
+  color: #151210;
+}
+
+.touch-card ul {
+  list-style: none;
+  margin: 16px 0 6px;
+  padding: 0;
+}
+
+.touch-card li {
+  display: grid;
+  grid-template-columns: 40px minmax(0, 1fr);
+  gap: 12px;
+  align-items: center;
+  padding: 12px 0;
+  border-top: 1px solid rgba(21, 18, 16, 0.08);
+}
+
+.touch-card li:first-child {
+  align-items: start;
+}
+
+.touch-card p,
+.relish .contact-page .touch-card p {
+  margin: 0;
+  font-size: 15px;
+  font-weight: 400;
+  line-height: 1.55;
+  color: #2c261f;
+}
+
+.touch-card a {
+  color: var(--ink);
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.touch-card a:hover {
+  color: var(--red);
+}
+
+.touch-icon {
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: #fff1df;
+  color: var(--red);
+}
+
+.touch-card li:first-child .touch-icon {
+  margin-top: 2px;
+}
+
+.touch-icon svg {
+  width: 18px;
+  height: 18px;
+}
+
+.touch-form,
+.relish .contact-page .touch-form {
+  padding: 24px;
+  display: grid;
+  gap: 12px;
+}
+
+.touch-form label,
+.relish .contact-page .touch-form label {
+  display: grid;
+  gap: 6px;
+  margin: 0;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  color: #3a312a;
+}
+
+.touch-form input,
+.touch-form select,
+.touch-form textarea,
+.relish .contact-page .touch-form input,
+.relish .contact-page .touch-form select,
+.relish .contact-page .touch-form textarea {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 12px 14px;
+  border: 1px solid rgba(21, 18, 16, 0.12);
+  border-radius: 14px;
+  background: #fffdf9;
+  color: var(--ink);
+  font-family: inherit;
+  font-weight: 400;
+  font-size: 15px;
+  line-height: 1.4;
+  letter-spacing: -0.011em;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
+}
+
+.touch-form select,
+.relish .contact-page .touch-form select {
+  appearance: none;
+  background-image: linear-gradient(45deg, transparent 50%, #a8141e 50%), linear-gradient(135deg, #a8141e 50%, transparent 50%);
+  background-position: calc(100% - 18px) 50%, calc(100% - 12px) 50%;
+  background-size: 6px 6px, 6px 6px;
+  background-repeat: no-repeat;
+  padding-right: 36px;
+}
+
+.touch-form textarea,
+.relish .contact-page .touch-form textarea {
+  resize: vertical;
+  min-height: 108px;
+}
+
+.touch-form input:hover,
+.touch-form select:hover,
+.touch-form textarea:hover,
+.relish .contact-page .touch-form input:hover,
+.relish .contact-page .touch-form select:hover,
+.relish .contact-page .touch-form textarea:hover {
+  border-color: rgba(168, 20, 30, 0.35);
+}
+
+.touch-form input:focus,
+.touch-form select:focus,
+.touch-form textarea:focus,
+.relish .contact-page .touch-form input:focus,
+.relish .contact-page .touch-form select:focus,
+.relish .contact-page .touch-form textarea:focus {
+  outline: none;
+  border-color: var(--red);
+  background: #fff;
+  box-shadow: 0 0 0 3px rgba(168, 20, 30, 0.12);
+}
+
+.touch-form button,
+.relish .contact-page .touch-form button {
+  border: 0;
+  border-radius: 999px;
+  min-height: 48px;
+  padding: 13px 22px;
+  background: linear-gradient(100deg, #c41622 0%, #a8141e 58%, #8d1018 100%);
+  color: #fff9ee;
+  font-family: inherit;
+  font-size: 15px;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  cursor: pointer;
+  box-shadow: 0 12px 22px -16px rgba(168, 20, 30, 0.85);
+  transition: transform 0.25s ease, box-shadow 0.25s ease, filter 0.25s ease;
+}
+
+.touch-form button:hover:not(:disabled),
+.relish .contact-page .touch-form button:hover:not(:disabled) {
+  transform: translateY(-2px);
+  filter: brightness(1.05);
+  box-shadow: 0 16px 26px -14px rgba(168, 20, 30, 0.7);
+}
+
+.touch-form button:disabled,
+.relish .contact-page .touch-form button:disabled {
+  opacity: 0.7;
+  cursor: wait;
+  transform: none;
+}
+
+.touch-form button:focus-visible,
+.touch-card a:focus-visible,
+.relish .contact-page .touch-form button:focus-visible {
+  outline: 2px solid var(--red);
+  outline-offset: 3px;
+}
+
+.touch-form small,
+.relish .contact-page .touch-form small {
+  color: #6b645c;
+  font-size: 12px;
+  line-height: 1.45;
+}
+
+.touch-form .is-ok,
+.touch-form .is-err,
+.relish .contact-page .touch-form .is-ok,
+.relish .contact-page .touch-form .is-err {
+  margin: 0;
+  font-size: 15px;
+  font-weight: 700;
+}
+
+.touch-form .is-ok,
+.relish .contact-page .touch-form .is-ok { color: #1f7a3a; }
+
+.touch-form .is-err,
+.relish .contact-page .touch-form .is-err { color: var(--red); }
+
+.contact-honeypot {
+  position: absolute;
+  left: -9999px;
+  height: 0;
+  width: 0;
+  opacity: 0;
+}
+
+@media (max-width: 980px) {
+  .touch-grid { gap: 24px; }
+  .contact-wrap { width: min(1080px, calc(100% - 36px)); }
+}
+
+@media (max-width: 860px) {
+  .relish .contact-page section.contact-intro,
+  .contact-intro { padding: 44px 0 48px; }
+  .touch-grid { grid-template-columns: 1fr; gap: 22px; }
+  .contact-page h1,
+  .relish .contact-page h1 { max-width: none; font-size: 40px; }
+  .touch-card { margin-top: 18px; }
+}
+
+@media (max-width: 640px) {
+  .contact-wrap { width: min(1080px, calc(100% - 28px)); }
+  .contact-page h1,
+  .relish .contact-page h1 { font-size: 34px; }
+  .touch-form,
+  .touch-card,
+  .relish .contact-page .touch-form { padding: 18px; }
+}
+
+.dark .contact-page,
+.dark .relish .contact-page {
+  color: #151210;
+}
