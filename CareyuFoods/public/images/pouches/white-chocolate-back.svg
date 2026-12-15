@@ -1,8 +1,0 @@
-<?xml version="1.0" encoding="UTF-8"?>
-<svg xmlns="http://www.w3.org/2000/svg" width="360" height="520" viewBox="0 0 360 520">
-  <rect width="360" height="520" rx="48" fill="#F4E2B0"/>
-  <rect x="46" y="36" width="70" height="448" rx="35" fill="#ffffff" opacity="0.28"/>
-  <text x="180" y="150" text-anchor="middle" font-family="Arial" font-size="14" font-weight="700" letter-spacing="4" fill="#A8141E">CORNISTA</text>
-  <text x="180" y="250" text-anchor="middle" font-family="Arial" font-size="18" fill="#A8141E">Nutrition on the pack</text>
-  <text x="180" y="470" text-anchor="middle" font-family="Arial" font-size="12" fill="#A8141E">Illustration · replace with pack photo</text>
-</svg>

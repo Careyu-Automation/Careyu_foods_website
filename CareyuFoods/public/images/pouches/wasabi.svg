@@ -1,9 +1,0 @@
-<?xml version="1.0" encoding="UTF-8"?>
-<svg xmlns="http://www.w3.org/2000/svg" width="360" height="520" viewBox="0 0 360 520">
-  <rect width="360" height="520" rx="48" fill="#7DAB6A"/>
-  <rect x="46" y="36" width="70" height="448" rx="35" fill="#ffffff" opacity="0.28"/>
-  <text x="180" y="150" text-anchor="middle" font-family="Arial" font-size="14" font-weight="700" letter-spacing="4" fill="#151210">CORNISTA</text>
-  <text x="180" y="300" text-anchor="middle" font-family="Georgia" font-size="28" font-style="italic" fill="#151210">Wasabi</text>
-       <text x="180" y="336" text-anchor="middle" font-family="Arial" font-size="16" fill="#151210">11 g</text>
-  <text x="180" y="470" text-anchor="middle" font-family="Arial" font-size="12" fill="#151210">Illustration · replace with pack photo</text>
-</svg>
