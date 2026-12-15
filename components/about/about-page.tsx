@@ -161,11 +161,11 @@ export function AboutPageView() {
           <Reveal>
             <p className="corp-kicker">About Careyu Foods</p>
             <h1 id="about-company">
-              Good Snacks.
+              Building grounds today.
               <br />
-              <span>Great people.</span>
+              <span>For a healthier</span>
               <br />
-              A shared vision.
+              eco-tomorrow.
             </h1>
           </Reveal>
           <div className="corp-intro-grid">
