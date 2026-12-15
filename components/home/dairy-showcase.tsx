@@ -111,27 +111,33 @@ export function DairyShowcase() {
     }
   }
 
-  function arm(delay: number) {
+  const armRef = useRef<(delay: number) => void>(() => {});
+  armRef.current = (delay: number) => {
     clearTimer();
     if (reducedRef.current) return;
     timerRef.current = window.setTimeout(() => {
       const next = (indexRef.current + 1) % categories.length;
       indexRef.current = next;
       setActive(next);
-      arm(ROTATE_MS);
+      armRef.current(ROTATE_MS);
     }, delay);
-  }
+  };
 
   function show(next: number) {
     const safe = (next + categories.length) % categories.length;
     indexRef.current = safe;
     setActive(safe);
-    arm(ROTATE_MS);
+    armRef.current(ROTATE_MS);
   }
 
   useEffect(() => {
-    arm(ROTATE_MS);
-    return clearTimer;
+    armRef.current(ROTATE_MS);
+    return () => {
+      if (timerRef.current != null) {
+        window.clearTimeout(timerRef.current);
+        timerRef.current = null;
+      }
+    };
   }, [reduced]);
 
   function onMove(event: MouseEvent<HTMLDivElement>) {

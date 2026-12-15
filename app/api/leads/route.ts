@@ -1,7 +1,7 @@
 import { assertSameOrigin, clientIp } from "@/lib/http";
 import { rateLimit } from "@/lib/rate-limit";
 import { createLead } from "@/lib/services/leads";
-import { leadSchema, newsletterSchema } from "@/lib/validators";
+import { leadSchema } from "@/lib/validators";
 
 async function guard(req: Request, key: string) {
   if (!assertSameOrigin(req)) return Response.json({ message: "Blocked." }, { status: 403 });
@@ -23,9 +23,3 @@ export async function POST(req: Request) {
   if (!result.ok) return Response.json({ message: "Database is not connected." }, { status: 503 });
   return Response.json({ ok: true });
 }
-
-export async function newsletter(req: Request) {
-  return POST(req);
-}
-
-void newsletterSchema;

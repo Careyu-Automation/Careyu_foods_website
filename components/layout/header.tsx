@@ -149,7 +149,7 @@ export function Header({ products }: { products: StoreProduct[] }) {
             <Link href="/brands" onClick={() => setMobile(false)}>Brands</Link>
             <Link href="/trade" onClick={() => setMobile(false)}>Trade</Link>
             <Link href="/about" onClick={() => setMobile(false)}>About</Link>
-            <a href="/#contact" onClick={() => setMobile(false)}>Contact</a>
+            <Link href="/#contact" onClick={() => setMobile(false)}>Contact</Link>
             <Link href={data?.user ? "/account" : "/login"} onClick={() => setMobile(false)}>Account</Link>
             <button
               className="text-left"
