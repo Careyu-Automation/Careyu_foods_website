@@ -283,7 +283,24 @@ body:has(.relish)[data-bg="cream"] { background: #fff9ee; color: #151210; }
 .relish .hero.is-prev { --hero-shift: -28px; }
 .relish .hero-slide.is-active { opacity: 1; visibility: visible; transform: none; z-index: 1; }
 .relish .hero-line { display: block; }
-.relish .hero-slide.is-long h1 { font-size: clamp(46px, 4.8vw, 76px); }
+.relish .hero-slide.is-long h1 {
+  font-family: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
+  font-size: clamp(40px, 3.5vw, 58px);
+  font-weight: 700;
+  font-style: normal;
+  line-height: 0.98;
+  letter-spacing: -0.03em;
+  color: #151210;
+}
+.relish .hero-slide.is-long .hero-line { width: fit-content; max-width: 100%; }
+.relish .hero-slide.is-long h1 .hl {
+  font-family: inherit;
+  font-weight: 700;
+  font-style: inherit;
+  letter-spacing: inherit;
+  color: #151210;
+  background-size: 100% 0.32em;
+}
 .relish .hero-slide.is-snack { grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr); align-items: center; }
 .relish .snack-kicker {
   display: flex; align-items: center; gap: 14px; margin: 0 0 14px;
@@ -665,6 +682,7 @@ body:has(.relish)[data-bg="cream"] { background: #fff9ee; color: #151210; }
   .relish .hero-dots { bottom: 8px; }
   .relish .hero-slide.is-snack { grid-template-columns: 1fr; }
   .relish .hero-slide.is-snack h1 { font-size: clamp(36px, 10vw, 52px); }
+  .relish .hero-slide.is-long h1 { font-size: clamp(36px, 10vw, 52px); }
   .relish .hero-slide.is-snack .hero-line { white-space: normal; }
   .relish .snack-points { gap: 8px; max-width: none; }
   .relish .snack-cob, .relish .snack-kernel, .relish .snack-leaf { display: none; }
