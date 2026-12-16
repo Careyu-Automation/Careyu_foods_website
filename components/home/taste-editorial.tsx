@@ -6,10 +6,8 @@ import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import cob from "../../img/cornista-ads/taste/corn-cob.webp";
 import bowl from "../../img/cornista-ads/taste/corn-bowl.webp";
 import kernelA from "../../img/cornista-ads/taste/kernels/a.png";
-import kernelC from "../../img/cornista-ads/taste/kernels/c.png";
 import kernelE from "../../img/cornista-ads/taste/kernels/e.png";
 import kernelG from "../../img/cornista-ads/taste/kernels/g.png";
-import kernelH from "../../img/cornista-ads/taste/kernels/h.png";
 import kernelI from "../../img/cornista-ads/taste/kernels/i.png";
 import kernelJ from "../../img/cornista-ads/taste/kernels/j.png";
 import kernelB from "../../img/cornista-ads/taste/kernels/b.png";
@@ -142,11 +140,9 @@ const cobKernels: Spot[] = [
   { src: kernelA, front: true, style: { top: "6%", left: "0%", ["--size" as string]: "78px", ["--fx" as string]: "10px", ["--fy" as string]: "-16px", ["--dur" as string]: "7.4s", ["--delay" as string]: "-1s", ["--rot" as string]: "-16deg" } },
   { src: kernelG, style: { top: "22%", right: "2%", ["--size" as string]: "58px", ["--fx" as string]: "-12px", ["--fy" as string]: "14px", ["--dur" as string]: "8.2s", ["--delay" as string]: "-3s", ["--rot" as string]: "12deg" } },
   { src: kernelE, far: true, style: { bottom: "16%", left: "6%", ["--size" as string]: "52px", ["--fx" as string]: "14px", ["--fy" as string]: "-10px", ["--dur" as string]: "6.8s", ["--delay" as string]: "-2s", ["--rot" as string]: "8deg" } },
-  { src: kernelC, front: true, style: { bottom: "8%", right: "8%", ["--size" as string]: "70px", ["--fx" as string]: "-8px", ["--fy" as string]: "-18px", ["--dur" as string]: "9s", ["--delay" as string]: "-4.5s", ["--rot" as string]: "-8deg" } },
 ];
 
 const bowlKernels: Spot[] = [
-  { src: kernelH, front: true, style: { top: "4%", right: "2%", ["--size" as string]: "74px", ["--fx" as string]: "-12px", ["--fy" as string]: "12px", ["--dur" as string]: "7.8s", ["--delay" as string]: "-2.4s", ["--rot" as string]: "14deg" } },
   { src: kernelI, style: { top: "30%", left: "0%", ["--size" as string]: "56px", ["--fx" as string]: "12px", ["--fy" as string]: "-14px", ["--dur" as string]: "8.6s", ["--delay" as string]: "-1.4s", ["--rot" as string]: "-12deg" } },
   { src: kernelB, far: true, front: true, style: { bottom: "18%", right: "0%", ["--size" as string]: "64px", ["--fx" as string]: "8px", ["--fy" as string]: "-16px", ["--dur" as string]: "6.6s", ["--delay" as string]: "-3.6s", ["--rot" as string]: "6deg" } },
   { src: kernelJ, style: { bottom: "6%", left: "10%", ["--size" as string]: "48px", ["--fx" as string]: "-10px", ["--fy" as string]: "10px", ["--dur" as string]: "9.4s", ["--delay" as string]: "-5s", ["--rot" as string]: "-20deg" } },
