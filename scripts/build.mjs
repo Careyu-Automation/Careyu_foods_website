@@ -1,22 +1,27 @@
 import { spawn } from "node:child_process";
 import { createRequire } from "node:module";
 
-// Render (and other hosts) sometimes set NODE_ENV to a custom value.
-// next build inlines NODE_ENV. If it is not "production", prerender of the
-// internal /500 page throws "<Html> should not be imported outside of pages/_document".
+// A non-production NODE_ENV makes `next build` prerender /500 with the
+// pages-router <Html> check and fail the deploy.
 process.env.NODE_ENV = "production";
 
 const require = createRequire(import.meta.url);
 const nextBin = require.resolve("next/dist/bin/next");
+const prismaBin = require.resolve("prisma/build/index.js");
 
-const child = spawn(process.execPath, [nextBin, "build"], {
-  stdio: "inherit",
-  env: process.env,
-});
+function run(args) {
+  return new Promise((resolve, reject) => {
+    const child = spawn(process.execPath, args, { stdio: "inherit", env: process.env });
+    child.on("error", reject);
+    child.on("exit", (code, signal) => {
+      if (signal || code) reject(new Error(`${args.join(" ")} exited with ${signal ?? code}`));
+      else resolve();
+    });
+  });
+}
 
-child.on("exit", (code, signal) => {
-  if (signal) {
-    process.exit(1);
-  }
-  process.exit(code ?? 1);
-});
+if (process.env.DATABASE_URL) {
+  await run([prismaBin, "migrate", "deploy"]);
+}
+
+await run([nextBin, "build"]);
