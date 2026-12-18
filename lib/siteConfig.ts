@@ -9,7 +9,7 @@ export const siteConfig = {
   city: "Chennai",
   region: "Tamil Nadu",
   country: "India",
-  url: process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000",
+  url: process.env.NEXT_PUBLIC_SITE_URL || "https://careyufoods.com",
   description:
     "CAREYU FOODS imports Cornista freeze-dried sweet corn from Thailand, runs retail, and distributes Milky Mist and Al Hafa from cold storage in Madurai.",
   fssai: "[FSSAI NO.]",
